@@ -1,0 +1,106 @@
+2025-11-24 20:39:20,147 - INFO - HTTP Request: GET https://api.gradio.app/gradio-messaging/en "HTTP/1.1 200 OK"
+2025-11-24 20:39:20,769 - INFO - HTTP Request: GET http://127.0.0.1:7861/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-11-24 20:39:20,782 - INFO - HTTP Request: HEAD http://127.0.0.1:7861/ "HTTP/1.1 200 OK"
+2025-11-24 20:39:21,936 - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+Traceback (most recent call last):
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/queueing.py", line 625, in process_events
+    response = await route_utils.call_process_api(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/route_utils.py", line 322, in call_process_api
+    output = await app.get_blocks().process_api(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/blocks.py", line 2042, in process_api
+    result = await self.call_function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/blocks.py", line 1589, in call_function
+    prediction = await anyio.to_thread.run_sync(  # type: ignore
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        fn, *processed_input, limiter=self.limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/anyio/to_thread.py", line 56, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2461, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 962, in run
+    result = context.run(func, *args)
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/utils.py", line 883, in wrapper
+    response = f(*args, **kwargs)
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/gradio_app.py", line 25, in process_inputs
+    speech_to_text_output = transcribe_with_groq(GROQ_API_KEY=os.environ.get("GROQ_API_KEY"),
+                                                 audio_filepath=audio_filepath,
+                                                 stt_model="whisper-large-v3")
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/voice_of_the_patient.py", line 56, in transcribe_with_groq
+    client=Groq(api_key=GROQ_API_KEY)
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/groq/_client.py", line 82, in __init__
+    raise GroqError(
+        "The api_key client option must be set either by passing api_key to the client or by setting the GROQ_API_KEY environment variable"
+    )
+groq.GroqError: The api_key client option must be set either by passing api_key to the client or by setting the GROQ_API_KEY environment variable
+Traceback (most recent call last):
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/queueing.py", line 625, in process_events
+    response = await route_utils.call_process_api(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/route_utils.py", line 322, in call_process_api
+    output = await app.get_blocks().process_api(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/blocks.py", line 2042, in process_api
+    result = await self.call_function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/blocks.py", line 1589, in call_function
+    prediction = await anyio.to_thread.run_sync(  # type: ignore
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        fn, *processed_input, limiter=self.limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/anyio/to_thread.py", line 56, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2461, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 962, in run
+    result = context.run(func, *args)
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/gradio/utils.py", line 883, in wrapper
+    response = f(*args, **kwargs)
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/gradio_app.py", line 25, in process_inputs
+    speech_to_text_output = transcribe_with_groq(GROQ_API_KEY=os.environ.get("GROQ_API_KEY"),
+                                                 audio_filepath=audio_filepath,
+                                                 stt_model="whisper-large-v3")
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/voice_of_the_patient.py", line 56, in transcribe_with_groq
+    client=Groq(api_key=GROQ_API_KEY)
+  File "/Users/vaibhavsoni/Downloads/ai-doctor-2.0-voice-and-vision-main/venv/lib/python3.13/site-packages/groq/_client.py", line 82, in __init__
+    raise GroqError(
+        "The api_key client option must be set either by passing api_key to the client or by setting the GROQ_API_KEY environment variable"
+    )
+groq.GroqError: The api_key client option must be set either by passing api_key to the client or by setting the GROQ_API_KEY environment variable
